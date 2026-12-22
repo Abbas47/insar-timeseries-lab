@@ -1,0 +1,69 @@
+# InSAR LOS time-series analysis lab
+
+[![Tests](https://github.com/Abbas47/insar-timeseries-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Abbas47/insar-timeseries-lab/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Analyse an existing displacement product: quality filtering, stable-point referencing, weighted trend/seasonal fitting and explicit uncertainty assumptions.** This does not generate interferograms or process raw SAR imagery.
+
+![Synthetic LOS displacement time series](examples/synthetic/preview.png)
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python -m insar_lab demo --output demo-output
+python -m pytest -q
+```
+
+The deterministic simulation contains two moving points, a reference point, common-mode displacement, annual cycles, noise, a gross outlier and low-quality epochs. Its known relative velocities are −8 and −2 mm/year. The generated ground-truth file is a simulation specification, not field validation.
+
+## Analyse a displacement CSV
+
+```csv
+point_id,date,displacement_mm,sigma_mm,coherence
+reference,2022-01-01,0.4,0.6,0.92
+asset_A,2022-01-01,-0.8,0.8,0.87
+```
+
+Supply enough epochs: at least five for a linear fit and seven for an annual model, spanning at least 0.5 and 1.5 years respectively. The tiny CSV above only illustrates the schema; it is not enough to fit. Dates use ISO `YYYY-MM-DD`. Sigma is a positive per-observation uncertainty in mm. Coherence must be in `[0,1]`; provider quality measures that are not coherence need an explicit justified conversion, not relabelling.
+
+```bash
+python -m insar_lab run --csv data/displacement.csv \
+  --reference stable_point --min-coherence 0.6 --seasonal --output run-output
+```
+
+`--seasonal` adds annual sine and cosine terms. Omit it for a linear model. Missing reference epochs are dropped, not interpolated. A reference failing the coherence threshold excludes the epoch for the target point as well.
+
+## Methods and assumptions
+
+```mermaid
+flowchart LR
+ A[Existing LOS displacement CSV] --> B[Schema / duplicate checks]
+ B --> C[Matching epochs + quality filter]
+ C --> D[Subtract reference; propagate sigma]
+ D --> E[Weighted fit + residual clipping]
+ E --> F[Velocity / formal intervals / residuals]
+```
+
+The fit uses years of 365.25 days from the first retained epoch. The model is an intercept plus linear velocity, optionally annual sine/cosine. Weighted least squares uses `1 / sigma²`. Reference subtraction uses `sqrt(sigma_point² + sigma_reference²)`, assuming zero covariance. Up to four iterations remove residuals exceeding four supplied standard deviations.
+
+Formal velocity intervals use 1.96 times the slope standard error from the inverse weighted normal matrix. They assume supplied independent Gaussian errors. They are conditional on retained observations and do not include atmospheric, temporal or spatial correlations or reference instability. Points sharing a reference have correlated errors.
+
+Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for the demo) input fixtures and known simulation velocities. Skipped points include an explanation. Tests recover known trends and annual amplitude, check outlier rejection, reference uncertainty propagation and duplicate rejection.
+
+## Interpretation boundaries
+
+Input sign convention is preserved. Negative LOS displacement must not automatically be described as subsidence: interpreting vertical motion needs viewing geometry and additional assumptions or observations. The implementation does not estimate 3D motion, unwrap phase, correct atmospheric delay or validate against GNSS/levelling. Stability of the chosen reference is a scientific assumption that needs external support.
+
+For a real case study, document product provider, acquisition period, orbit/viewing geometry, LOS sign, quality metric and licence. Add independent measurements and error analysis before claiming measured infrastructure deformation accuracy.
+
+See [development and provenance](DEVELOPMENT.md). Code and synthetic fixtures: MIT; external displacement products retain their source licences.
+
+## Verification
+
+5 automated tests passed locally on CPython 3.12 using the installable package.
+The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12.
+Check the badge or Actions tab for the current remote result. All committed example
+outputs use synthetic inputs; their scope and limitations are documented above.

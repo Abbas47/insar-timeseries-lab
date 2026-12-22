@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insar-timeseries-lab"
+version = "0.1.0"
+description = "Insar timeseries lab portfolio reference implementation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Abbas Najmi"}]
+dependencies = ["numpy>=2,<3", "matplotlib>=3.9,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+insar-series = "insar_lab.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["insar_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

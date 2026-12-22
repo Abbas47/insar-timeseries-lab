@@ -1,0 +1,53 @@
+{
+  "synthetic": true,
+  "source_csv": "examples/synthetic/synthetic-input.csv",
+  "reference": "reference",
+  "min_coherence": 0.6,
+  "annual_seasonality": true,
+  "sign_convention": "Preserved from input; positive/negative LOS is NOT interpreted as vertical uplift/subsidence",
+  "points": {
+    "asset_A": {
+      "velocity_mm_per_year": -7.972146700686172,
+      "formal_sigma_velocity": 0.12968612209614938,
+      "formal_95_percent_interval": [
+        -8.226331499994625,
+        -7.717961901377719
+      ],
+      "seasonal_amplitude_mm": 2.999391435110849,
+      "intercept_mm": 0.1757506866357949,
+      "rmse_inlier_mm": 0.7115844847690727,
+      "n_used": 60,
+      "n_outliers": 1,
+      "span_years": 2.9568788501026693,
+      "n_input": 61,
+      "n_unmatched_or_low_quality": 0,
+      "origin_date": "2022-01-01"
+    },
+    "asset_B": {
+      "velocity_mm_per_year": -2.110309272798914,
+      "formal_sigma_velocity": 0.14159113057703193,
+      "formal_95_percent_interval": [
+        -2.3878278887298965,
+        -1.8327906568679315
+      ],
+      "seasonal_amplitude_mm": 3.0973805016858065,
+      "intercept_mm": 0.21525990520895644,
+      "rmse_inlier_mm": 0.8842184187305271,
+      "n_used": 52,
+      "n_outliers": 0,
+      "span_years": 2.9075975359342916,
+      "n_input": 61,
+      "n_unmatched_or_low_quality": 9,
+      "origin_date": "2022-01-19"
+    }
+  },
+  "skipped": {},
+  "limitations": [
+    "Existing displacement product analysis only: no SAR focusing, interferometry or unwrapping",
+    "Reference stability is an assumption; results are relative to that point",
+    "Formal intervals assume supplied independent Gaussian epoch errors and zero point/reference covariance",
+    "Atmospheric, temporal and spatial correlations are not modelled; intervals may be optimistic",
+    "Outlier clipping makes intervals conditional on selected inliers",
+    "Points sharing a reference have correlated errors; no independent ground validation supplied"
+  ]
+}
