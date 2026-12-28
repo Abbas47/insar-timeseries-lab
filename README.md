@@ -5,8 +5,6 @@
 
 **Analyse an existing displacement product: quality filtering, stable-point referencing, weighted trend/seasonal fitting and explicit uncertainty assumptions.** This does not generate interferograms or process raw SAR imagery.
 
-![Synthetic LOS displacement time series](examples/synthetic/preview.png)
-
 ## Tested on real data: the Ancona landslide
 
 The code was run on European Ground Motion Service (EGMS) Sentinel-1 series over the Ancona landslide in Italy, December 2020 to November 2025. See the [full case study](examples/ancona/README.md).
@@ -27,7 +25,7 @@ python -m insar_lab demo --output demo-output
 python -m pytest -q
 ```
 
-The deterministic simulation contains two moving points, a reference point, common-mode displacement, annual cycles, noise, a gross outlier and low-quality epochs. Its known relative velocities are −8 and −2 mm/year. The generated ground-truth file is a simulation specification, not field validation.
+The demo uses simulated data with a known answer, so you can check the installation. [See its output](examples/synthetic/README.md).
 
 ## Analyse a displacement CSV
 
