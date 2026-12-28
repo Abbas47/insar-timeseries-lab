@@ -1,0 +1,246 @@
+{
+  "source": {
+    "case": "ancona",
+    "release": "2020-2025",
+    "fetched": "2026-11-23",
+    "files": {
+      "U.tif": [
+        "EGMS_L3_E45N22_100km_U_2020_2025_1.tiff",
+        "EGMS_L3_E46N22_100km_U_2020_2025_1.tiff"
+      ],
+      "E.tif": [
+        "EGMS_L3_E45N22_100km_E_2020_2025_1.tiff",
+        "EGMS_L3_E46N22_100km_E_2020_2025_1.tiff"
+      ],
+      "l3.parquet": [
+        "EGMS_L3_E45N22_100km_U_2020_2025_1.parquet",
+        "EGMS_L3_E46N22_100km_U_2020_2025_1.parquet"
+      ],
+      "l3-E.parquet": [
+        "EGMS_L3_E45N22_100km_E_2020_2025_1.parquet",
+        "EGMS_L3_E46N22_100km_E_2020_2025_1.parquet"
+      ],
+      "ascending.parquet": [
+        "EGMS_L2b_117_0256_IW3_VV_2020_2025_1.parquet"
+      ],
+      "descending.parquet": [
+        "EGMS_L2b_022_0816_IW2_VV_2020_2025_1.parquet"
+      ]
+    },
+    "credit": "Contains modified Copernicus Land Monitoring Service information (EGMS), \u00a9 European Union."
+  },
+  "tracks": {
+    "ascending": {
+      "points_with_series": 7912,
+      "epochs": 195,
+      "period": [
+        "2020-12-04",
+        "2025-11-26"
+      ],
+      "los_unit_vector_east_north_up": [
+        -0.705,
+        -0.099,
+        0.703
+      ],
+      "reference_pid": "1WBn50Uc2F",
+      "reference_published_velocity": -1.9,
+      "case_points": {
+        "slope_west": {
+          "pid": "1WBn50J3t3",
+          "coherent_points_in_patch": 24,
+          "latitude": 43.602894,
+          "longitude": 13.478731,
+          "relative_velocity": -1.28,
+          "adjusted_95_percent_interval": [
+            -1.56,
+            -1.01
+          ],
+          "range_over_10_references": [
+            -1.76,
+            -1.28
+          ]
+        },
+        "slope_east": {
+          "pid": "1WBn50E720",
+          "coherent_points_in_patch": 51,
+          "latitude": 43.601124,
+          "longitude": 13.483152,
+          "relative_velocity": -1.66,
+          "adjusted_95_percent_interval": [
+            -1.91,
+            -1.4
+          ],
+          "range_over_10_references": [
+            -2.13,
+            -1.66
+          ]
+        },
+        "coast_railway": {
+          "pid": "1WBn50TmmB",
+          "coherent_points_in_patch": 43,
+          "latitude": 43.607269,
+          "longitude": 13.473853,
+          "relative_velocity": 0.28,
+          "adjusted_95_percent_interval": [
+            -0.02,
+            0.57
+          ],
+          "range_over_10_references": [
+            -0.23,
+            0.28
+          ]
+        },
+        "city_control": {
+          "pid": "1WBn50TEnC",
+          "coherent_points_in_patch": 119,
+          "latitude": 43.609028,
+          "longitude": 13.491534,
+          "relative_velocity": -0.13,
+          "adjusted_95_percent_interval": [
+            -0.55,
+            0.29
+          ],
+          "range_over_10_references": [
+            -0.6,
+            -0.13
+          ]
+        }
+      },
+      "validation": {
+        "n_points": 400,
+        "velocity_minus_egms_mm_per_year": {
+          "median_absolute": 0.02946797676408075,
+          "max_absolute": 0.1423827745481483
+        },
+        "residual_correlation_quantiles_10_50_90": [
+          0.02,
+          0.2,
+          0.47
+        ],
+        "adjusted_over_formal_width_quantiles_10_50_90": [
+          1.14,
+          1.56,
+          2.41
+        ],
+        "first_vs_second_half_velocity_agrees_at_95_percent": {
+          "unreferenced": {
+            "formal": 0.46,
+            "adjusted": 0.57,
+            "median_absolute_change_mm_per_year": 0.837392320515358
+          },
+          "referenced": {
+            "formal": 0.5125,
+            "adjusted": 0.6275,
+            "median_absolute_change_mm_per_year": 0.7144848760464659
+          }
+        }
+      }
+    },
+    "descending": {
+      "points_with_series": 8696,
+      "epochs": 203,
+      "period": [
+        "2020-12-04",
+        "2025-11-26"
+      ],
+      "los_unit_vector_east_north_up": [
+        0.648,
+        -0.123,
+        0.752
+      ],
+      "reference_pid": "166TT54fzS",
+      "reference_published_velocity": 1.0,
+      "case_points": {
+        "slope_west": {
+          "pid": "166TT5JWgb",
+          "coherent_points_in_patch": 31,
+          "latitude": 43.602879,
+          "longitude": 13.4786,
+          "relative_velocity": -1.03,
+          "adjusted_95_percent_interval": [
+            -1.61,
+            -0.45
+          ],
+          "range_over_10_references": [
+            -1.37,
+            -0.88
+          ]
+        },
+        "slope_east": {
+          "pid": "166TT5MYC9",
+          "coherent_points_in_patch": 64,
+          "latitude": 43.600937,
+          "longitude": 13.483094,
+          "relative_velocity": -2.28,
+          "adjusted_95_percent_interval": [
+            -2.42,
+            -2.14
+          ],
+          "range_over_10_references": [
+            -2.63,
+            -2.11
+          ]
+        },
+        "coast_railway": {
+          "pid": "166TT5AS7Y",
+          "coherent_points_in_patch": 76,
+          "latitude": 43.60778,
+          "longitude": 13.472768,
+          "relative_velocity": 0.41,
+          "adjusted_95_percent_interval": [
+            -0.04,
+            0.85
+          ],
+          "range_over_10_references": [
+            0.07,
+            0.59
+          ]
+        },
+        "city_control": {
+          "pid": "166TT52Taw",
+          "coherent_points_in_patch": 126,
+          "latitude": 43.609196,
+          "longitude": 13.491317,
+          "relative_velocity": -0.02,
+          "adjusted_95_percent_interval": [
+            -0.24,
+            0.21
+          ],
+          "range_over_10_references": [
+            -0.36,
+            0.16
+          ]
+        }
+      },
+      "validation": {
+        "n_points": 400,
+        "velocity_minus_egms_mm_per_year": {
+          "median_absolute": 0.030579310120638137,
+          "max_absolute": 0.5589340939866538
+        },
+        "residual_correlation_quantiles_10_50_90": [
+          0.14,
+          0.45,
+          0.67
+        ],
+        "adjusted_over_formal_width_quantiles_10_50_90": [
+          1.13,
+          1.57,
+          2.28
+        ],
+        "first_vs_second_half_velocity_agrees_at_95_percent": {
+          "unreferenced": {
+            "formal": 0.39,
+            "adjusted": 0.5225,
+            "median_absolute_change_mm_per_year": 0.8945540956294992
+          },
+          "referenced": {
+            "formal": 0.45,
+            "adjusted": 0.565,
+            "median_absolute_change_mm_per_year": 0.8112372456496282
+          }
+        }
+      }
+    }
+  }
+}

@@ -171,6 +171,7 @@ def run(csv, reference, output, min_coherence=.6, seasonal=False, synthetic=Fals
                               "Reference stability is an assumption; results are relative to that point",
                               "Formal intervals assume supplied independent Gaussian epoch errors and zero point/reference covariance",
                               "Adjusted intervals add an exponential temporal correlation estimated from residuals; strong correlation in short records is underestimated",
+                              "Velocity intervals assume steady motion; they do not cover acceleration or change within the record",
                               "Spatially correlated atmosphere and reference-point motion are not modelled",
                               "Outlier clipping makes intervals conditional on selected inliers",
                               "Points sharing a reference have correlated errors; no independent ground validation supplied"]}

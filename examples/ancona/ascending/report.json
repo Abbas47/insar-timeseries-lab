@@ -1,0 +1,117 @@
+{
+  "synthetic": false,
+  "source_csv": "examples/ancona/ascending/input.csv",
+  "reference": "reference",
+  "min_coherence": 0.8,
+  "annual_seasonality": true,
+  "sign_convention": "Preserved from input; positive/negative LOS is NOT interpreted as vertical uplift/subsidence",
+  "points": {
+    "slope_west": {
+      "velocity_mm_per_year": -1.2828864255562002,
+      "formal_sigma_velocity": 0.08684929760844602,
+      "formal_95_percent_interval": [
+        -1.4531110488687544,
+        -1.112661802243646
+      ],
+      "adjusted_sigma_velocity": 0.13960825416239497,
+      "adjusted_95_percent_interval": [
+        -1.5565186037144945,
+        -1.009254247397906
+      ],
+      "residual_correlation": 0.24,
+      "variance_factor": 1.0495584605274544,
+      "seasonal_amplitude_mm": 0.9831088962129769,
+      "intercept_mm": 0.23499894531433577,
+      "rmse_inlier_mm": 1.8977243490777784,
+      "n_used": 193,
+      "n_outliers": 2,
+      "span_years": 4.97741273100616,
+      "n_input": 195,
+      "n_unmatched_or_low_quality": 0,
+      "origin_date": "2020-12-04"
+    },
+    "slope_east": {
+      "velocity_mm_per_year": -1.6557477378304803,
+      "formal_sigma_velocity": 0.06132923113856533,
+      "formal_95_percent_interval": [
+        -1.7759530308620683,
+        -1.5355424447988923
+      ],
+      "adjusted_sigma_velocity": 0.128339517691268,
+      "adjusted_95_percent_interval": [
+        -1.9072931925053656,
+        -1.4042022831555951
+      ],
+      "residual_correlation": 0.34,
+      "variance_factor": 1.3963935380216421,
+      "seasonal_amplitude_mm": 2.318770025039225,
+      "intercept_mm": 0.8764166913740421,
+      "rmse_inlier_mm": 1.5314240912896846,
+      "n_used": 195,
+      "n_outliers": 0,
+      "span_years": 4.97741273100616,
+      "n_input": 195,
+      "n_unmatched_or_low_quality": 0,
+      "origin_date": "2020-12-04"
+    },
+    "coast_railway": {
+      "velocity_mm_per_year": 0.27557703748318246,
+      "formal_sigma_velocity": 0.11838922257230919,
+      "formal_95_percent_interval": [
+        0.043534161241456454,
+        0.5076199137249084
+      ],
+      "adjusted_sigma_velocity": 0.14852489616786557,
+      "adjusted_95_percent_interval": [
+        -0.015531759005834034,
+        0.566685833972199
+      ],
+      "residual_correlation": 0.08,
+      "variance_factor": 0.7994585580259248,
+      "seasonal_amplitude_mm": 1.615835645792947,
+      "intercept_mm": 0.4201711658454623,
+      "rmse_inlier_mm": 2.27328250010634,
+      "n_used": 193,
+      "n_outliers": 2,
+      "span_years": 4.97741273100616,
+      "n_input": 195,
+      "n_unmatched_or_low_quality": 0,
+      "origin_date": "2020-12-04"
+    },
+    "city_control": {
+      "velocity_mm_per_year": -0.13055804110454405,
+      "formal_sigma_velocity": 0.11338503248742313,
+      "formal_95_percent_interval": [
+        -0.3527927047798934,
+        0.09167662257080528
+      ],
+      "adjusted_sigma_velocity": 0.21321464191163159,
+      "adjusted_95_percent_interval": [
+        -0.548458739251342,
+        0.28734265704225387
+      ],
+      "residual_correlation": 0.39,
+      "variance_factor": 0.7939658514494068,
+      "seasonal_amplitude_mm": 0.22091528275679967,
+      "intercept_mm": 0.23691666122471672,
+      "rmse_inlier_mm": 2.060369479882727,
+      "n_used": 193,
+      "n_outliers": 2,
+      "span_years": 4.97741273100616,
+      "n_input": 195,
+      "n_unmatched_or_low_quality": 0,
+      "origin_date": "2020-12-04"
+    }
+  },
+  "skipped": {},
+  "limitations": [
+    "Existing displacement product analysis only: no SAR focusing, interferometry or unwrapping",
+    "Reference stability is an assumption; results are relative to that point",
+    "Formal intervals assume supplied independent Gaussian epoch errors and zero point/reference covariance",
+    "Adjusted intervals add an exponential temporal correlation estimated from residuals; strong correlation in short records is underestimated",
+    "Velocity intervals assume steady motion; they do not cover acceleration or change within the record",
+    "Spatially correlated atmosphere and reference-point motion are not modelled",
+    "Outlier clipping makes intervals conditional on selected inliers",
+    "Points sharing a reference have correlated errors; no independent ground validation supplied"
+  ]
+}

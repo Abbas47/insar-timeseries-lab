@@ -7,6 +7,16 @@
 
 ![Synthetic LOS displacement time series](examples/synthetic/preview.png)
 
+## Tested on real data: the Ancona landslide
+
+The code was run on European Ground Motion Service (EGMS) Sentinel-1 series over the Ancona landslide in Italy, December 2020 to November 2025. See the [full case study](examples/ancona/README.md).
+
+![EGMS velocities around the Ancona landslide](examples/ancona/map.png)
+
+- For 800 points, fitted velocities match the EGMS published values with a median difference of 0.03 mm/year.
+- Two slope patches move away from the satellite on both tracks, at 1.0 to 2.3 mm/year relative to the city.
+- **The intervals are too narrow for real motion that is not steady.** Velocities from the first and second half of the record agree within the adjusted 95% intervals for only 57 to 63% of points (45 to 51% with the formal intervals).
+
 ## Quick start
 
 ```bash
@@ -55,7 +65,7 @@ The fit uses years of 365.25 days from the first retained epoch. The model is an
 Two 95% intervals are reported for the same velocity estimate:
 
 - **Formal** (`formal_95_percent_interval`): 1.96 times the slope standard error from the inverse weighted normal matrix. It assumes the supplied errors are independent and Gaussian.
-- **Adjusted** (`adjusted_95_percent_interval`): allows for errors that are correlated in time, as residual atmosphere and unmodelled motion often are. An exponential correlation and a variance factor are estimated from the residuals by restricted maximum likelihood, and the slope variance is recomputed with them. It is never narrower than the formal interval. **Use this one when reporting a velocity.**
+- **Adjusted** (`adjusted_95_percent_interval`): allows for errors that are correlated in time, as residual atmosphere and unmodelled motion often are. An exponential correlation and a variance factor are estimated from the residuals by restricted maximum likelihood, and the slope variance is recomputed with them. It is never narrower than the formal interval. Prefer this one when reporting a velocity, and state the period: both intervals assume steady motion.
 
 How often each interval contained the true velocity in 1000 simulated series (61 epochs, 12 days apart, unless stated; rho is the correlation between consecutive epochs):
 
@@ -70,7 +80,7 @@ How often each interval contained the true velocity in 1000 simulated series (61
 | rho 0.6, 181 epochs | 69% | 94% |
 | Independent, sigma understated 1.5x | 81% | 94% |
 
-Reproduce with `python scripts/coverage_check.py` (a few minutes). The simulated errors follow the same correlation model that the fit assumes, so real errors with a different structure can give lower coverage. Neither interval covers reference instability or spatially correlated atmosphere, and both are conditional on the retained observations. Points sharing a reference have correlated errors.
+Reproduce with `python scripts/coverage_check.py` (a few minutes). The simulated errors follow the same correlation model that the fit assumes, so this table is a best case. The [real-data test](examples/ancona/README.md) shows lower agreement. Neither interval covers reference instability or spatially correlated atmosphere, and both are conditional on the retained observations. Points sharing a reference have correlated errors.
 
 Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for the demo) input fixtures and known simulation velocities. Skipped points include an explanation. Tests recover known trends and annual amplitude, check outlier rejection, interval coverage under correlated errors, reference uncertainty propagation and duplicate rejection.
 
@@ -78,12 +88,12 @@ Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for 
 
 Input sign convention is preserved. Negative LOS displacement must not automatically be described as subsidence: interpreting vertical motion needs viewing geometry and additional assumptions or observations. The implementation does not estimate 3D motion, unwrap phase, correct atmospheric delay or validate against GNSS/levelling. Stability of the chosen reference is a scientific assumption that needs external support.
 
-For a real case study, document product provider, acquisition period, orbit/viewing geometry, LOS sign, quality metric and licence. Add independent measurements and error analysis before claiming measured infrastructure deformation accuracy.
+For another case study, document product provider, acquisition period, orbit/viewing geometry, LOS sign, quality metric and licence. Add independent measurements and error analysis before claiming measured infrastructure deformation accuracy.
 
-See [development and provenance](DEVELOPMENT.md). Code and synthetic fixtures: MIT; external displacement products retain their source licences.
+See [development and provenance](DEVELOPMENT.md). Code and synthetic fixtures: MIT; `examples/ancona` contains modified Copernicus Land Monitoring Service information (EGMS), © European Union; external displacement products retain their source licences.
 
 ## Verification
 
 The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12;
-check the badge or Actions tab for the current result. All committed example
-outputs use synthetic inputs; their scope and limitations are documented above.
+check the badge or Actions tab for the current result. Outputs in
+`examples/synthetic` use simulated inputs; those in `examples/ancona` use real EGMS data.

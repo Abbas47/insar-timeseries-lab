@@ -15,6 +15,7 @@ dependencies = ["numpy>=2,<3", "matplotlib>=3.9,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+case = ["pandas>=2.2,<4", "pyarrow>=17"]
 
 [project.scripts]
 insar-series = "insar_lab.__main__:main"

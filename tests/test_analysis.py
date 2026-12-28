@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 from datetime import date
-from insar_lab.analysis import correlation_matrix, fit_trend, reference_series, read_rows, demo
+from pathlib import Path
+from insar_lab.analysis import correlation_matrix, fit_trend, reference_series, read_rows, demo, run
 
 
 def test_recovers_known_trend_and_annual_signal():
@@ -72,3 +73,10 @@ def test_adjusted_interval_never_narrower_and_keeps_velocity():
     fit = fit_trend(t, 2*t+rng.normal(0, .2, 60), np.ones(60))
     assert fit["adjusted_sigma_velocity"] >= fit["formal_sigma_velocity"]
     assert np.mean(fit["adjusted_95_percent_interval"]) == pytest.approx(fit["velocity_mm_per_year"])
+
+
+def test_real_egms_points_match_published_velocity_difference(tmp_path):
+    """slope_east and the reference have EGMS velocities of -1.2 and 1.0 mm/year (rounded to 0.1)."""
+    csv = Path(__file__).parents[1] / "examples/ancona/descending/input.csv"
+    r = run(csv, "reference", tmp_path, min_coherence=.8, seasonal=True)
+    assert r["points"]["slope_east"]["velocity_mm_per_year"] == pytest.approx(-1.2-1.0, abs=.15)
