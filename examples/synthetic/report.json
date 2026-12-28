@@ -13,6 +13,13 @@
         -8.226331499994625,
         -7.717961901377719
       ],
+      "adjusted_sigma_velocity": 0.13727348787088617,
+      "adjusted_95_percent_interval": [
+        -8.241202736913108,
+        -7.703090664459235
+      ],
+      "residual_correlation": 0.06,
+      "variance_factor": 0.7600951573592437,
       "seasonal_amplitude_mm": 2.999391435110849,
       "intercept_mm": 0.1757506866357949,
       "rmse_inlier_mm": 0.7115844847690727,
@@ -30,6 +37,13 @@
         -2.3878278887298965,
         -1.8327906568679315
       ],
+      "adjusted_sigma_velocity": 0.153571424132368,
+      "adjusted_95_percent_interval": [
+        -2.4113092640983553,
+        -1.809309281499473
+      ],
+      "residual_correlation": 0.0,
+      "variance_factor": 1.1763829579039442,
       "seasonal_amplitude_mm": 3.0973805016858065,
       "intercept_mm": 0.21525990520895644,
       "rmse_inlier_mm": 0.8842184187305271,
@@ -46,7 +60,8 @@
     "Existing displacement product analysis only: no SAR focusing, interferometry or unwrapping",
     "Reference stability is an assumption; results are relative to that point",
     "Formal intervals assume supplied independent Gaussian epoch errors and zero point/reference covariance",
-    "Atmospheric, temporal and spatial correlations are not modelled; intervals may be optimistic",
+    "Adjusted intervals add an exponential temporal correlation estimated from residuals; strong correlation in short records is underestimated",
+    "Spatially correlated atmosphere and reference-point motion are not modelled",
     "Outlier clipping makes intervals conditional on selected inliers",
     "Points sharing a reference have correlated errors; no independent ground validation supplied"
   ]

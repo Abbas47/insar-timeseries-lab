@@ -15,6 +15,38 @@ def design(t, seasonal=False):
     return np.column_stack(columns)
 
 
+def correlation_matrix(t, rho):
+    """Exponential (continuous AR(1)) correlation; rho applies at the median epoch spacing.
+
+    Actual time separations are used, so dropped or irregular epochs are handled.
+    """
+    lag = np.abs(t[:, None]-t[None, :])/np.median(np.diff(np.sort(t)))
+    return np.where(lag == 0, 1., float(rho)**lag)
+
+
+def estimate_correlation(a, b, t, grid=np.linspace(0, .95, 96)):
+    """Restricted maximum likelihood (REML) estimate of rho and the variance factor.
+
+    a and b are the design matrix and observations already divided by sigma. REML
+    accounts for the fitted parameters, which bias a plain residual lag-1 estimate low.
+    """
+    n, k = a.shape
+    best = None
+    for rho in grid:
+        try:
+            chol = np.linalg.cholesky(correlation_matrix(t, rho))
+        except np.linalg.LinAlgError:
+            continue
+        aw, bw = np.linalg.solve(chol, a), np.linalg.solve(chol, b)
+        beta = np.linalg.lstsq(aw, bw, rcond=None)[0]
+        factor = float(np.sum((bw-aw@beta)**2)/(n-k))
+        score = -.5*((n-k)*np.log(max(factor, 1e-300)) + 2*np.log(np.diag(chol)).sum()
+                     + np.linalg.slogdet(aw.T@aw)[1])
+        if best is None or score > best[0]:
+            best = (score, float(rho), factor)
+    return best[1], best[2]
+
+
 def fit_trend(t, displacement, sigma, seasonal=False, clip_sigma=4.):
     t, y, sigma = (np.asarray(a, dtype=float) for a in (t, displacement, sigma))
     if t.ndim != 1 or t.shape != y.shape or y.shape != sigma.shape:
@@ -48,8 +80,17 @@ def fit_trend(t, displacement, sigma, seasonal=False, clip_sigma=4.):
     fitted = x@beta
     residual = y-fitted
     slope_sigma = float(np.sqrt(covariance[1, 1]))
+    # Same velocity estimate; its variance is recomputed for correlated errors (sandwich form).
+    rho, factor = estimate_correlation(a, y[keep]/sigma[keep], t[keep])
+    middle = a.T@correlation_matrix(t[keep], rho)@a
+    # The factor never shrinks the supplied sigmas, only inflates them.
+    adjusted = float(np.sqrt((covariance@middle@covariance)[1, 1]*max(1., factor)))
+    adjusted = max(adjusted, slope_sigma)
     return {"velocity_mm_per_year": float(beta[1]), "formal_sigma_velocity": slope_sigma,
             "formal_95_percent_interval": [float(beta[1]-1.96*slope_sigma), float(beta[1]+1.96*slope_sigma)],
+            "adjusted_sigma_velocity": adjusted,
+            "adjusted_95_percent_interval": [float(beta[1]-1.96*adjusted), float(beta[1]+1.96*adjusted)],
+            "residual_correlation": rho, "variance_factor": factor,
             "seasonal_amplitude_mm": float(np.hypot(beta[2], beta[3])) if seasonal else None,
             "intercept_mm": float(beta[0]), "rmse_inlier_mm": float(np.sqrt(np.mean(residual[keep]**2))),
             "n_used": int(keep.sum()), "n_outliers": int((~keep).sum()),
@@ -129,7 +170,8 @@ def run(csv, reference, output, min_coherence=.6, seasonal=False, synthetic=Fals
               "limitations": ["Existing displacement product analysis only: no SAR focusing, interferometry or unwrapping",
                               "Reference stability is an assumption; results are relative to that point",
                               "Formal intervals assume supplied independent Gaussian epoch errors and zero point/reference covariance",
-                              "Atmospheric, temporal and spatial correlations are not modelled; intervals may be optimistic",
+                              "Adjusted intervals add an exponential temporal correlation estimated from residuals; strong correlation in short records is underestimated",
+                              "Spatially correlated atmosphere and reference-point motion are not modelled",
                               "Outlier clipping makes intervals conditional on selected inliers",
                               "Points sharing a reference have correlated errors; no independent ground validation supplied"]}
     (out / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False))
@@ -148,7 +190,7 @@ def plot(data, out, synthetic):
         ax.errorbar(dates[keep], values[keep], yerr=sigma[keep], fmt=".", color="#2563eb", alpha=.7, label="Retained ±1σ")
         ax.scatter(dates[~keep], values[~keep], marker="x", color="#dc2626", label="Flagged outlier")
         ax.plot(epochs, fit["fitted"], color="#0d9488", label="Trend + annual cycle" if fit["seasonal_amplitude_mm"] is not None else "Trend")
-        ax.set_title(f"{point}: relative LOS velocity {fit['velocity_mm_per_year']:.2f} mm/year")
+        ax.set_title(f"{point}: relative LOS velocity {fit['velocity_mm_per_year']:.2f} ± {1.96*fit['adjusted_sigma_velocity']:.2f} mm/year (adjusted 95%)")
         ax.set_ylabel("Relative LOS (mm)")
         ax.legend(fontsize=8)
         ax.grid(alpha=.2)

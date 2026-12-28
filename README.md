@@ -44,14 +44,35 @@ flowchart LR
  B --> C[Matching epochs + quality filter]
  C --> D[Subtract reference; propagate sigma]
  D --> E[Weighted fit + residual clipping]
- E --> F[Velocity / formal intervals / residuals]
+ E --> F[Residual correlation estimate]
+ F --> G[Velocity / formal and adjusted intervals / residuals]
 ```
 
 The fit uses years of 365.25 days from the first retained epoch. The model is an intercept plus linear velocity, optionally annual sine/cosine. Weighted least squares uses `1 / sigma²`. Reference subtraction uses `sqrt(sigma_point² + sigma_reference²)`, assuming zero covariance. Up to four iterations remove residuals exceeding four supplied standard deviations.
 
-Formal velocity intervals use 1.96 times the slope standard error from the inverse weighted normal matrix. They assume supplied independent Gaussian errors. They are conditional on retained observations and do not include atmospheric, temporal or spatial correlations or reference instability. Points sharing a reference have correlated errors.
+### Velocity uncertainty
 
-Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for the demo) input fixtures and known simulation velocities. Skipped points include an explanation. Tests recover known trends and annual amplitude, check outlier rejection, reference uncertainty propagation and duplicate rejection.
+Two 95% intervals are reported for the same velocity estimate:
+
+- **Formal** (`formal_95_percent_interval`): 1.96 times the slope standard error from the inverse weighted normal matrix. It assumes the supplied errors are independent and Gaussian.
+- **Adjusted** (`adjusted_95_percent_interval`): allows for errors that are correlated in time, as residual atmosphere and unmodelled motion often are. An exponential correlation and a variance factor are estimated from the residuals by restricted maximum likelihood, and the slope variance is recomputed with them. It is never narrower than the formal interval. **Use this one when reporting a velocity.**
+
+How often each interval contained the true velocity in 1000 simulated series (61 epochs, 12 days apart, unless stated; rho is the correlation between consecutive epochs):
+
+| Simulated error | Formal | Adjusted |
+| --- | --- | --- |
+| Independent | 95% | 96% |
+| rho 0.3 | 85% | 95% |
+| rho 0.6 | 70% | 95% |
+| rho 0.8 | 56% | 93% |
+| rho 0.6, 25% epochs missing | 76% | 94% |
+| rho 0.6, seasonal model | 69% | 94% |
+| rho 0.6, 181 epochs | 69% | 94% |
+| Independent, sigma understated 1.5x | 81% | 94% |
+
+Reproduce with `python scripts/coverage_check.py` (a few minutes). The simulated errors follow the same correlation model that the fit assumes, so real errors with a different structure can give lower coverage. Neither interval covers reference instability or spatially correlated atmosphere, and both are conditional on the retained observations. Points sharing a reference have correlated errors.
+
+Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for the demo) input fixtures and known simulation velocities. Skipped points include an explanation. Tests recover known trends and annual amplitude, check outlier rejection, interval coverage under correlated errors, reference uncertainty propagation and duplicate rejection.
 
 ## Interpretation boundaries
 
@@ -63,7 +84,6 @@ See [development and provenance](DEVELOPMENT.md). Code and synthetic fixtures: M
 
 ## Verification
 
-5 automated tests passed locally on CPython 3.12 using the installable package.
-The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12.
-Check the badge or Actions tab for the current remote result. All committed example
+The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12;
+check the badge or Actions tab for the current result. All committed example
 outputs use synthetic inputs; their scope and limitations are documented above.
