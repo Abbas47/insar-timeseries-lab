@@ -195,7 +195,7 @@ def plot(data, out, synthetic):
         ax.set_ylabel("Relative LOS (mm)")
         ax.legend(fontsize=8)
         ax.grid(alpha=.2)
-    fig.suptitle("SYNTHETIC displacement — not observed infrastructure motion" if synthetic else "Existing InSAR product analysis")
+    fig.suptitle("Simulated displacement (demo data)" if synthetic else "Existing InSAR product analysis")
     fig.tight_layout()
     fig.savefig(out / "preview.png", dpi=140)
     plt.close(fig)

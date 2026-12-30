@@ -3,7 +3,7 @@
 [![Tests](https://github.com/Abbas47/insar-timeseries-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Abbas47/insar-timeseries-lab/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Analyse an existing displacement product: quality filtering, stable-point referencing, weighted trend/seasonal fitting and explicit uncertainty assumptions.** This does not generate interferograms or process raw SAR imagery.
+**Takes ground displacement series that someone else has already processed from SAR images, and works out how fast each point moves and how sure that number is.** It does not make interferograms or process raw SAR images.
 
 ## Tested on real data: the Ancona landslide
 
@@ -35,7 +35,7 @@ reference,2022-01-01,0.4,0.6,0.92
 asset_A,2022-01-01,-0.8,0.8,0.87
 ```
 
-Supply enough epochs: at least five for a linear fit and seven for an annual model, spanning at least 0.5 and 1.5 years respectively. The tiny CSV above only illustrates the schema; it is not enough to fit. Dates use ISO `YYYY-MM-DD`. Sigma is a positive per-observation uncertainty in mm. Coherence must be in `[0,1]`; provider quality measures that are not coherence need an explicit justified conversion, not relabelling.
+Supply enough epochs: at least five for a linear fit and seven for an annual model, spanning at least 0.5 and 1.5 years respectively. The tiny CSV above only illustrates the schema; it is not enough to fit. Dates use ISO `YYYY-MM-DD`. Sigma is a positive per-observation uncertainty in mm. Coherence must be in `[0,1]`; if your provider gives another quality measure, convert it properly instead of just renaming the column.
 
 ```bash
 python -m insar_lab run --csv data/displacement.csv \
@@ -82,16 +82,10 @@ Reproduce with `python scripts/coverage_check.py` (a few minutes). The simulated
 
 Outputs: `report.json`, epoch-level `analysed-series.csv`, trend plots and (for the demo) input fixtures and known simulation velocities. Skipped points include an explanation. Tests recover known trends and annual amplitude, check outlier rejection, interval coverage under correlated errors, reference uncertainty propagation and duplicate rejection.
 
-## Interpretation boundaries
+## Limits
 
-Input sign convention is preserved. Negative LOS displacement must not automatically be described as subsidence: interpreting vertical motion needs viewing geometry and additional assumptions or observations. The implementation does not estimate 3D motion, unwrap phase, correct atmospheric delay or validate against GNSS/levelling. Stability of the chosen reference is a scientific assumption that needs external support.
+The sign of the input is kept. Negative line-of-sight displacement is not automatically subsidence: for vertical motion you also need the viewing geometry and either more assumptions or more measurements. The code does not estimate 3D motion, unwrap phase, correct for the atmosphere or compare with GNSS or levelling. It assumes that the reference point is stable, so check that some other way.
 
-For another case study, document product provider, acquisition period, orbit/viewing geometry, LOS sign, quality metric and licence. Add independent measurements and error analysis before claiming measured infrastructure deformation accuracy.
+If you add another case study, write down the provider, dates, orbit and viewing geometry, sign, quality measure and licence. Do not quote an accuracy for real structures without independent measurements.
 
 See [development and provenance](DEVELOPMENT.md). Code and synthetic fixtures: MIT; `examples/ancona` contains modified Copernicus Land Monitoring Service information (EGMS), © European Union; external displacement products retain their source licences.
-
-## Verification
-
-The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12;
-check the badge or Actions tab for the current result. Outputs in
-`examples/synthetic` use simulated inputs; those in `examples/ancona` use real EGMS data.
